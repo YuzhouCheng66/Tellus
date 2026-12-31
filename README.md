@@ -29,7 +29,7 @@ cmake -S . -B build && cmake --build build
 build/tellus --robots 64 --landmarks 80 --range 30
 ```
 
-| Option | Default | |
+| Option | Default | Meaning |
 |---|---|---|
 | `--robots`, `--landmarks`, `--steps`, `--seed` | 16, 20, 200, 0 | the team, the map and the length of the run |
 | `--beacons` | 0 | how many of the landmarks have known positions |
@@ -76,7 +76,7 @@ The same distance to the MAP estimate in other settings, as a mean over the seed
 
 ## Code
 
-| | |
+| File | Content |
 |---|---|
 | [src/team.h](src/team.h), [src/team.cpp](src/team.cpp) | the factor graph: observations, shared maps, elimination of old poses |
 | [src/solver.cpp](src/solver.cpp) | the fine level: exact solution within a robot, messages between robots, robust kernel |
