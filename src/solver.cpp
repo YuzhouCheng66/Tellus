@@ -21,11 +21,6 @@ void invertLower(Eigen::Ref<MatX> L) {
     C = -C * A.triangularView<Eigen::Lower>();
 }
 
-// Odometry is linearised again only once one of its poses has moved by more than 1 cm or 0.01 rad.
-bool stale(const Factor& f) {
-    return f.kind != Factor::Odometry || std::max(f.moved[0].cwiseAbs().maxCoeff(), f.moved[1].cwiseAbs().maxCoeff()) > 0.01;
-}
-
 }  // namespace
 
 // One time step: Gauss-Newton cycles of two solves with an exchange of beliefs between them. The coarse level runs in the
@@ -45,7 +40,7 @@ void Team::optimise() {
     }
     const auto solveAll = [&] { forEach(robots, [&](Robot& r) { solve(r); }); };
     for (int cycle = 1; cycle <= cfg.cycles; ++cycle) {
-        forEach(factors, [&](Factor& f) { if (f.active && !f.fixed && stale(f)) linearise(f); });
+        forEach(factors, [&](Factor& f) { if (f.active && !f.fixed) linearise(f); });
         forEach(robots, [&](Robot& r) {
             r.own = assemble(r.own.vars, std::span(r.poses).subspan(r.first), r.prior);
             for (int v : r.active) vars[v].prior = prior(vars[v]);
@@ -68,7 +63,6 @@ void Team::linearise(Factor& f) const {
     const Variable &a = vars[f.var[0]], &b = vars[f.var[1]];
     f.end[0] = f.end[1] = Gaussian{};
     f.link.setZero();
-    f.moved[0] = f.moved[1] = Vec3::Zero();
     const auto add = [&f](const auto& Ja, const auto& Jb, const auto& weights, const auto& r) {
         const auto W = weights.asDiagonal();
         f.end[0].L += Ja.transpose() * W * Ja;
@@ -233,8 +227,6 @@ void Team::move() {
     forEach(factors, [&](Factor& f) {
         if (!f.active) return;
         const Vec3 &a = vars[f.var[0]].mu, &b = vars[f.var[1]].mu;
-        f.moved[0] += a;
-        f.moved[1] += b;
         f.end[0].e -= f.end[0].L * a + f.link * b;
         f.end[1].e -= f.end[1].L * b + f.link.transpose() * a;
         f.message[0].e -= f.message[0].L * a;

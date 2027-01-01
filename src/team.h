@@ -57,7 +57,6 @@ struct Factor {
     bool active = true;
     bool fixed = false;               // one end has been eliminated, the message to the other stays
     bool heard = false;               // took part in the last exchange between robots
-    Vec3 moved[2];                    // increments of the ends since the linearisation
     Gaussian to(int k, const Gaussian& cavity) const;
 };
 

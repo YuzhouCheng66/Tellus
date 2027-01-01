@@ -55,24 +55,24 @@ python evaluate.py run
 
 ```text
 rms distance in mm   online poses   final poses   landmark copies
-Tellus to the truth         72.31         71.54             64.80
+Tellus to the truth         69.69         68.84             62.68
 MAP to the truth                          69.41             63.07
-Tellus to the MAP                          3.02              3.04
+Tellus to the MAP                          1.40              2.12
 ```
 
 The same distance to the MAP estimate in other settings, as a mean over the seeds 0 to 9:
 
 | Robots | Landmarks | Range | Final poses (mm) | Landmark copies (mm) |
 |---:|---:|---:|---:|---:|
-| 16 | 20 | 20 m | 37.1 | 15.2 |
-| 16 | 20 | 30 m | 8.2 | 3.7 |
-| 16 | 80 | 30 m | 3.2 | 3.2 |
-| 64 | 20 | 20 m | 7.3 | 2.7 |
-| 64 | 20 | 30 m | 1.8 | 2.5 |
-| 64 | 80 | 30 m | 1.9 | 2.7 |
-| 256 | 20 | 20 m | 1.2 | 2.2 |
-| 256 | 20 | 30 m | 0.7 | 2.2 |
-| 256 | 80 | 30 m | 0.7 | 2.2 |
+| 16 | 20 | 20 m | 37.0 | 15.2 |
+| 16 | 20 | 30 m | 7.6 | 3.0 |
+| 16 | 80 | 30 m | 1.5 | 2.2 |
+| 64 | 20 | 20 m | 7.1 | 2.3 |
+| 64 | 20 | 30 m | 1.0 | 2.2 |
+| 64 | 80 | 30 m | 0.6 | 2.1 |
+| 256 | 20 | 20 m | 0.9 | 2.1 |
+| 256 | 20 | 30 m | 0.3 | 2.1 |
+| 256 | 80 | 30 m | 0.2 | 2.1 |
 
 ## Code
 
